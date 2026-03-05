@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Outlook Freezes - Troubleshooting Checklist</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; margin: 18px; line-height: 1.35; }
+    h1 { font-size: 20px; margin: 0 0 8px; }
+    .meta { font-size: 13px; color: #333; margin-bottom: 14px; }
+    .card { border: 1px solid #ddd; border-radius: 10px; padding: 12px 14px; margin: 12px 0; }
+    details { border: 1px solid #e5e5e5; border-radius: 10px; padding: 10px 12px; margin: 10px 0; }
+    details[open] { background: #fafafa; }
+    summary { cursor: pointer; font-weight: 700; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    label { font-weight: 600; }
+    select, input[type="text"] { padding: 8px; border: 1px solid #ccc; border-radius: 8px; }
+    .btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+    button { padding: 10px 12px; border: 1px solid #777; border-radius: 10px; background: #fff; cursor: pointer; }
+    button:hover { background: #f3f3f3; }
+    ul { margin: 8px 0 0 18px; }
+    li { margin: 6px 0; }
+    .item { display: flex; gap: 8px; align-items: flex-start; }
+    .item input { margin-top: 3px; }
+    .hint { font-size: 12px; color: #444; margin-top: 6px; }
+    textarea { width: 100%; min-height: 90px; padding: 10px; border: 1px solid #ccc; border-radius: 10px; }
+    .small { font-size: 12px; color: #444; }
+    .pill { display:inline-block; padding:2px 8px; border:1px solid #ccc; border-radius:999px; font-size:12px; margin-left:6px; }
+    code { background:#f2f2f2; padding: 1px 6px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <h1>Outlook Freezes / Won’t Close / No Functionality</h1>
+  <div class="meta">
+    Use this as a quick, step-by-step guide. Check items as you go — your progress will save automatically in this browser.
+    <span class="pill">Reset button included</span>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <label for="scenario">Drop-down: choose the main symptom</label>
+      <select id="scenario">
+        <option value="">-- Select --</option>
+        <option>Outlook freezes on open (splash screen / loading profile)</option>
+        <option>Outlook opens but freezes when clicking / switching folders</option>
+        <option>Outlook won’t close (hangs in Task Manager)</option>
+        <option>Search not working / Outlook very slow</option>
+        <option>Freezes only when opening email / attachment</option>
+        <option>Freezes only when in shared mailbox / calendar</option>
+        <option>Freezes after Windows/Office updates</option>
+        <option>Intermittent freezes throughout the day</option>
+      </select>
+      <span class="small" id="scenarioSave"></span>
+    </div>
+    <div class="hint">
+      Tip: Start with <b>Quick Triage</b> below, then follow the next section that matches your symptom.
+    </div>
+  </div>
+
+  <details open>
+    <summary>1) Quick Triage (do these first)</summary>
+    <ul>
+      <li class="item"><input type="checkbox" data-k="triage1"> <div><b>Confirm scope:</b> one user or multiple? Webmail (OWA) works? Other Office apps OK?</div></li>
+      <li class="item"><input type="checkbox" data-k="triage2"> <div><b>Reboot PC</b> (if it’s been up a long time) and test Outlook again.</div></li>
+      <li class="item"><input type="checkbox" data-k="triage3"> <div><b>Check network:</b> VPN/Zscaler status, Wi‑Fi vs wired, can browse and reach M365/Exchange.</div></li>
+      <li class="item"><input type="checkbox" data-k="triage4"> <div><b>Try Outlook Web (OWA):</b> if OWA works, focus on local Outlook/profile/add-ins.</div></li>
+      <li class="item"><input type="checkbox" data-k="triage5"> <div><b>Note what triggers the freeze:</b> opening, searching, attachments, shared mailbox, calendar, sending, etc.</div></li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>2) If Outlook is Frozen / Won’t Close</summary>
+    <ul>
+      <li class="item"><input type="checkbox" data-k="close1"> <div><b>End tasks:</b> Ctrl+Shift+Esc → end <i>OUTLOOK.EXE</i>. Also end any stuck Office processes if needed.</div></li>
+      <li class="item"><input type="checkbox" data-k="close2"> <div><b>Safe Mode test:</b> Win+R → <code>outlook.exe /safe</code>. If stable, add-ins are likely.</div></li>
+      <li class="item"><input type="checkbox" data-k="close3"> <div><b>Reset navigation pane:</b> Win+R → <code>outlook.exe /resetnavpane</code>.</div></li>
+      <li class="item"><input type="checkbox" data-k="close4"> <div><b>Clear corrupted views:</b> Win+R → <code>outlook.exe /cleanviews</code>.</div></li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>3) Add-ins & Hardware Acceleration</summary>
+    <ul>
+      <li class="item"><input type="checkbox" data-k="addin1"> <div><b>Disable COM Add-ins:</b> Outlook → File → Options → Add-ins → Manage: COM Add-ins → Go → uncheck all → restart → re-enable one at a time.</div></li>
+      <li class="item"><input type="checkbox" data-k="addin2"> <div><b>Common offenders:</b> PDF add-ins, Teams/Zoom meeting add-ins, antivirus email scanning, CRM plugins.</div></li>
+      <li class="item"><input type="checkbox" data-k="addin3"> <div><b>Disable hardware graphics acceleration:</b> Outlook → File → Options → Advanced → Display → “Disable hardware graphics acceleration” (if present) → restart.</div></li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>4) Profile / OST Cache (most common fix)</summary>
+    <ul>
+      <li class="item"><input type="checkbox" data-k="profile1"> <div><b>Create a new Outlook profile:</b> Control Panel → Mail → Show Profiles → Add → set as default → test.</div></li>
+      <li class="item"><input type="checkbox" data-k="profile2"> <div><b>Rebuild OST (Cached Mode):</b> close Outlook → <code>%LOCALAPPDATA%\Microsoft\Outlook</code> → rename the user’s <code>.ost</code> → reopen Outlook and let it resync.</div></li>
+      <li class="item"><input type="checkbox" data-k="profile3"> <div><b>Toggle Cached Exchange Mode</b> (test): Account Settings → Change → uncheck Cached Mode (test) → re-enable after test if needed.</div></li>
+      <li class="item"><input type="checkbox" data-k="profile4"> <div><b>Shared mailbox slowness:</b> remove “Download shared folders” (Account Settings → More Settings → Advanced) and/or temporarily remove shared mailboxes to test.</div></li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>5) Search / Index / Performance</summary>
+    <ul>
+      <li class="item"><input type="checkbox" data-k="search1"> <div><b>Check indexing status:</b> Outlook → Search bar → Search Tools → Indexing Status.</div></li>
+      <li class="item"><input type="checkbox" data-k="search2"> <div><b>Rebuild Windows Search index:</b> Control Panel → Indexing Options → Advanced → Rebuild.</div></li>
+      <li class="item"><input type="checkbox" data-k="search3"> <div><b>Mailbox size:</b> very large mailboxes / many shared mailboxes can cause freezes. Consider cleanup or archive.</div></li>
+      <li class="item"><input type="checkbox" data-k="search4"> <div><b>Attachments:</b> if freezes happen when previewing PDFs/Office files, disable previewers and test, or update Adobe/Office.</div></li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>6) Office Repair / Updates</summary>
+    <ul>
+      <li class="item"><input type="checkbox" data-k="repair1"> <div><b>Update Office:</b> any Office app → File → Account → Update Options → Update Now.</div></li>
+      <li class="item"><input type="checkbox" data-k="repair2"> <div><b>Quick Repair:</b> Settings → Apps → Microsoft 365/Office → Modify → Quick Repair.</div></li>
+      <li class="item"><input type="checkbox" data-k="repair3"> <div><b>Online Repair (last resort):</b> same path → Online Repair.</div></li>
+      <li class="item"><input type="checkbox" data-k="repair4"> <div><b>Windows Updates:</b> install pending updates and reboot.</div></li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>7) Microsoft Support Tools (if still broken)</summary>
+    <ul>
+      <li class="item"><input type="checkbox" data-k="tools1"> <div><b>Run Microsoft Support and Recovery Assistant (SaRA)</b> for Outlook profile / sign-in / setup issues.</div></li>
+      <li class="item"><input type="checkbox" data-k="tools2"> <div><b>Credential/Sign-in issues:</b> sign out/in of Office, clear cached credentials (Credential Manager) if sign-in loops occur.</div></li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>8) Notes / What you found</summary>
+    <div class="hint">Use this box to record what caused it (add-in name, corrupt OST, indexing stuck, shared mailbox, etc.).</div>
+    <textarea id="notes" placeholder="Example: Safe Mode worked → disabled Adobe PDFMaker add-in → Outlook stable."></textarea>
+  </details>
+
+  <div class="card">
+    <div class="btns">
+      <button id="printBtn" type="button">Print</button>
+      <button id="resetBtn" type="button">Reset (clear all checks & notes)</button>
+    </div>
+    <div class="hint">Printing tip: in the print dialog, you can choose “Save as PDF.”</div>
+  </div>
+
+  <script>
+    const LS_KEY = "outlook_freezes_checklist_v1";
+
+    function loadState() {
+      try { return JSON.parse(localStorage.getItem(LS_KEY) || "{}"); } catch { return {}; }
+    }
+    function saveState(state) {
+      localStorage.setItem(LS_KEY, JSON.stringify(state));
+    }
+
+    const state = loadState();
+
+    // Checkboxes
+    document.querySelectorAll('input[type="checkbox"][data-k]').forEach(cb => {
+      const k = cb.getAttribute("data-k");
+      cb.checked = !!state[k];
+      cb.addEventListener("change", () => {
+        state[k] = cb.checked;
+        saveState(state);
+      });
+    });
+
+    // Dropdown
+    const scenario = document.getElementById("scenario");
+    const scenarioSave = document.getElementById("scenarioSave");
+    if (state.__scenario) scenario.value = state.__scenario;
+    scenarioSave.textContent = state.__scenario ? "Saved." : "";
+    scenario.addEventListener("change", () => {
+      state.__scenario = scenario.value;
+      scenarioSave.textContent = scenario.value ? "Saved." : "";
+      saveState(state);
+    });
+
+    // Notes
+    const notes = document.getElementById("notes");
+    if (state.__notes) notes.value = state.__notes;
+    notes.addEventListener("input", () => {
+      state.__notes = notes.value;
+      saveState(state);
+    });
+
+    // Print
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+    // Reset
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (!confirm("Clear all checkboxes, dropdown selection, and notes?")) return;
+      localStorage.removeItem(LS_KEY);
+      document.querySelectorAll('input[type="checkbox"][data-k]').forEach(cb => cb.checked = false);
+      scenario.value = "";
+      scenarioSave.textContent = "";
+      notes.value = "";
+    });
+  </script>
+</body>
+</html>
